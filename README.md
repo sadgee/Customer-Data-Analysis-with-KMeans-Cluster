@@ -1,90 +1,40 @@
-Customer Data Analysis using Pandas
-Overview
+# Customer Segmentation — RFM Analysis & K-Means
 
-This project performs exploratory data analysis (EDA) on a customer dataset using Python and Pandas. The goal is to inspect, clean, and analyze the dataset to uncover meaningful insights and understand customer patterns.
+A retail analytics notebook that transforms transaction-level purchase data into customer segments for differentiated retention, re-engagement and growth strategies.
 
-The notebook walks through structured data analysis steps that are commonly used in real-world analytics workflows.
+## What the analysis delivers
 
-Objectives
+- Customer-level **recency, frequency and monetary value (RFM)** features.
+- Four K-Means clusters for non-outlier customers, plus three separately labeled monetary/frequency outlier groups.
+- Segment profiling with 3D scatterplots, violin plots, customer counts and feature means.
+- Marketing-oriented labels: **retain, re-engage, nurture, reward, pamper, upsell and delight**. These are proposed strategies, not experimentally validated campaign results.
 
-Understand the structure of the dataset
+## Workflow
 
-Identify and handle missing values
+| Step | Technique |
+| --- | --- |
+| Data preparation | Inspect invoices and stock codes; exclude invalid records and missing customer IDs |
+| Feature engineering | Calculate line sales, invoice frequency, latest purchase and recency |
+| Outlier handling | Separate extreme monetary and frequency observations |
+| Scaling | StandardScaler: mean-zero, unit-variance features |
+| Model selection | Compare inertia and silhouette score for k = 2–12 |
+| Segmentation | Fit K-Means with k = 4 and profile clusters |
 
-Check data types and duplicates
+## Review the project
 
-Perform statistical analysis
+[Customer_Data_Analysis.ipynb](Customer_Data_Analysis.ipynb) includes the complete workflow and saved analysis/visualizations.
 
-Generate business-relevant insights
+## Run locally
 
-Analysis Performed
+```bash
+git clone https://github.com/sadgee/Customer-Data-Analysis-with-KMeans-Cluster.git
+cd Customer-Data-Analysis-with-KMeans-Cluster
+python -m pip install pandas openpyxl scikit-learn matplotlib seaborn jupyter
+jupyter notebook Customer_Data_Analysis.ipynb
+```
 
-The following tasks were completed step by step:
+The notebook uses the first sheet of `online_retail_II.xlsx`. Obtain the original Online Retail II workbook from its authorized source and place it beside the notebook; the workbook is **not bundled** in this repository. Review its dataset terms before use.
 
-Display top 10 rows of the dataset
+**Skills:** customer analytics · RFM · feature engineering · unsupervised learning · K-Means · model selection · data visualization
 
-Display last 10 rows
-
-Check data types of each column
-
-Identify null values
-
-Get dataset summary information
-
-Check for duplicate records
-
-Generate descriptive statistics
-
-Analyze categorical variables
-
-Explore unique values
-
-Apply filtering and conditional logic
-
-Use groupby for deeper insights
-
-Perform aggregation operations
-
-Handle missing data
-
-Transform data where necessary
-
-Extract meaningful insights
-
-Tools and Technologies
-
-Python
-
-Pandas
-
-Jupyter Notebook
-
-Skills Demonstrated
-
-Data cleaning
-
-Exploratory data analysis
-
-Data validation
-
-Handling missing values
-
-GroupBy operations
-
-Aggregations and filtering
-
-Basic business interpretation
-
-How to Run
-
-Clone the repository
-
-Navigate to the project folder
-
-Open the Jupyter Notebook
-
-Run all cells sequentially
-
-Project Purpose
-
-This project is designed to strengthen foundational data analysis skills using Pandas. It demonstrates practical EDA techniques that are essential for aspiring data analysts and business analysts.
+**Limitations:** Segment labels are descriptive hypotheses. Clustering depends on feature scaling, outlier handling, observation window and the number of clusters. The notebook uses an exploratory, not production, workflow. Existing code license: [LICENSE.txt](LICENSE.txt).
